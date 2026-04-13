@@ -2,38 +2,48 @@
    NEXUS PORTFOLIO - GLOBAL STYLES
    ============================ */
 
-/* Google Fonts are loaded in index.html */
-
 /* ---- CSS Variables ---- */
 :root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #0f0f18;
-  --bg-accent: #161625;
-  --bg-card: #12121e;
+  /* Colors */
+  --bg-primary: #030712;
+  --bg-secondary: #0b0f1a;
+  --bg-accent: #111827;
+  --bg-card: rgba(17, 24, 39, 0.7);
 
-  --text-primary: #e8ecf4;
-  --text-secondary: #8b95a8;
-  --text-dim: #5a6478;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-dim: #6b7280;
 
   --accent-cyan: #22d3ee;
   --accent-purple: #a855f7;
   --accent-blue: #3b82f6;
   --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
 
-  --glass-bg: rgba(18, 18, 30, 0.6);
+  /* Glassmorphism */
+  --glass-bg: rgba(17, 24, 39, 0.4);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  
+  /* Gradents */
+  --grad-primary: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  --grad-secondary: linear-gradient(135deg, var(--accent-purple), var(--accent-rose));
+  --grad-mesh: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
 
+  /* Typography */
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
 
-  --section-padding: 100px 5%;
+  /* Layout */
+  --section-padding: 120px 5%;
+  --container-width: 1200px;
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  --border-radius-sm: 8px;
 }
 
 /* ---- Reset ---- */
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -41,6 +51,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
@@ -48,55 +59,75 @@ body {
   color: var(--text-primary) !important;
   font-family: var(--font-body);
   overflow-x: hidden;
-  line-height: 1.7;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* Decorative Background Elements */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+body::before {
+  top: -10vw;
+  right: -10vw;
+  background: var(--accent-blue);
+  animation: float 20s infinite alternate;
+}
+
+body::after {
+  bottom: -10vw;
+  left: -10vw;
+  background: var(--accent-purple);
+  animation: float 25s infinite alternate-reverse;
+}
+
+@keyframes float {
+  from { transform: translate(0, 0); }
+  to { transform: translate(5vw, 5vw); }
+}
+
+/* ---- Global Elements ---- */
+h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
+ul { list-style: none; }
 
-ul {
-  list-style: none;
-}
+img { max-width: 100%; display: block; }
 
 /* ---- Scrollbar ---- */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb {
   background: var(--bg-accent);
-  border-radius: 10px;
+  border-radius: 20px;
+  border: 2px solid var(--bg-primary);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-cyan);
+::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* ---- Reusable Animations ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* ---- Focus / Inputs ---- */
-input, textarea {
-  font-family: var(--font-body);
-}
-
-input:focus, textarea:focus {
-  outline: none;
-  border-color: var(--accent-cyan) !important;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
 }
